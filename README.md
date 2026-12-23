@@ -9,8 +9,22 @@ Memprediksi kemungkinan nasabah mengalami gagal bayar, agar pemberi pinjaman dap
 Banyak orang kesulitan memperoleh pinjaman karena riwayat kreditnya minim atau tidak ada. Proyek ini memanfaatkan data pengajuan pinjaman dan riwayat transaksi dari dataset [Home Credit Default Risk](https://www.kaggle.com/c/home-credit-default-risk) untuk membangun model klasifikasi biner (`TARGET = 1` berarti mengalami kesulitan bayar).
 
 **Tantangan utama:**
-- Data tersebar di beberapa tabel relasional.
+- **Volume data besar:** sekitar **58,5 juta baris** data mentah dalam 8 tabel relasional.
 - Kelas sangat tidak seimbang: hanya **8,07%** dari 307.511 nasabah yang gagal bayar.
+
+## 🗂️ Skala Data
+
+| File | Isi | Jumlah baris |
+|---|---|---:|
+| `application_train.csv` | Pengajuan pinjaman (berlabel) | 307.511 |
+| `application_test.csv` | Pengajuan pinjaman (tanpa label) | 48.744 |
+| `previous_application.csv` | Pengajuan sebelumnya | 1.670.214 |
+| `credit_card_balance.csv` | Saldo bulanan kartu kredit | 3.840.312 |
+| `bureau.csv` | Riwayat kredit di biro kredit | 1.716.428 |
+| `bureau_balance.csv` | Status bulanan kredit di biro | 27.299.925 |
+| `POS_CASH_balance.csv` | Saldo bulanan POS dan pinjaman tunai | 10.001.358 |
+| `installments_payments.csv` | Riwayat pembayaran cicilan | 13.605.401 |
+| **Total** | **8 tabel** | **58.489.893** |
 
 ## 🔄 Alur Pengerjaan
 
@@ -55,7 +69,3 @@ Evaluasi pada data validasi (20%, stratified split), threshold 0,5:
 - Menyamakan proses preprocessing dan encoding antara data train dan test.
 - Optimasi threshold dan interpretasi model dengan SHAP.
 - Membangun scorecard kredit dari probabilitas model.
-
-## 👤 Author
-
-**aisyashlf** · [GitHub](https://github.com/aisyashlf)
